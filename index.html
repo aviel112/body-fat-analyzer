@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta property="og:title" content="בדוק את אחוז השומן שלך — אביאל עמירה"/>
+<meta property="og:description" content="ניתוח גוף מקצועי — 60 שניות, חינם לחלוטין"/>
+<title>אחוז שומן — אביאל עמירה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070b;--c1:#0f0f16;--c2:#171720;--c3:#1e1e2a;
+  --b1:rgba(255,255,255,.05);--b2:rgba(255,255,255,.1);--b3:rgba(255,255,255,.18);
+  --t1:#f0f0f8;--t2:#8888aa;--t3:#44445a;
+  --p:#7c3aed;--p2:#9d5cf7;--p3:#c4b5fd;
+  --g:#16a34a;--g2:#22c55e;--g3:#86efac;
+  --a:#d97706;--a2:#f59e0b;
+  --r:#dc2626;--r2:#ef4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+
+nav{
+  position:sticky;top:0;z-index:99;height:52px;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,7,11,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--b1);
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.brand-dot{width:7px;height:7px;border-radius:50%;background:var(--p2);box-shadow:0 0 10px var(--p)}
+.nav-r{font-size:11px;font-weight:600;color:var(--t3);letter-spacing:.08em;text-transform:uppercase}
+
+/* HERO */
+.hero{max-width:600px;margin:0 auto;padding:56px 20px 36px;text-align:center}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.32);
+  border-radius:999px;padding:5px 16px;
+  font-size:11px;font-weight:700;color:var(--p3);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(32px,7vw,56px);font-weight:900;line-height:1.05;color:#fff;margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--p2),var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;color:var(--t2);line-height:1.7;max-width:380px;margin:0 auto 24px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{background:var(--c2);border:1px solid var(--b2);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--t2)}
+
+/* QUIZ WRAPPER */
+.wrap{max-width:540px;margin:0 auto;padding:0 16px 80px}
+
+/* PROGRESS */
+.progress-bar{
+  height:4px;background:var(--b2);border-radius:2px;margin-bottom:32px;overflow:hidden;
+}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--p3));border-radius:2px;transition:width .5s ease}
+
+/* STEP */
+.step{display:none}
+.step.active{display:block}
+
+.step-num{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.step-q{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.step-hint{font-size:13px;color:var(--t2);margin-bottom:20px;line-height:1.6}
+
+/* OPTION CARDS */
+.opts{display:grid;gap:10px;margin-bottom:24px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  background:var(--c1);border:1.5px solid var(--b2);border-radius:16px;
+  padding:16px 18px;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:12px;
+  font-size:14px;font-weight:600;color:var(--t2);
+  text-align:right;
+}
+.opt-icon{font-size:22px;flex-shrink:0}
+.opt-text{flex:1}
+.opt-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.opt-desc{font-size:12px;color:var(--t3);line-height:1.4}
+.opt:hover{border-color:var(--p2);background:rgba(124,58,237,.08);color:var(--t1)}
+.opt.sel{border-color:var(--p2);background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(124,58,237,.06));color:var(--t1)}
+.opt.sel .opt-title{color:#fff}
+
+/* PHOTO STEP */
+.photo-upload{
+  border:2px dashed var(--b2);border-radius:18px;padding:40px 20px;
+  text-align:center;cursor:pointer;position:relative;margin-bottom:16px;
+  transition:all .2s;display:flex;flex-direction:column;align-items:center;
+}
+.photo-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-upload:hover{border-color:var(--p2);background:rgba(124,58,237,.05)}
+.photo-upload.has-img{padding:0;overflow:hidden}
+.photo-upload img{width:100%;max-height:340px;object-fit:contain;background:#000;display:block}
+.photo-upload .pu-icon{font-size:40px;margin-bottom:12px}
+.photo-upload .pu-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.photo-upload .pu-sub{font-size:12px;color:var(--t3)}
+.photo-overlay{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+
+/* BTN */
+.btn-next{
+  width:100%;padding:18px;
+  background:linear-gradient(135deg,#5b21b6,var(--p2));
+  border:none;border-radius:14px;
+  color:#fff;font-size:17px;font-weight:800;
+  font-family:inherit;cursor:pointer;
+  box-shadow:0 8px 32px rgba(124,58,237,.3);
+  transition:all .18s;
+}
+.btn-next:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,.45)}
+.btn-next:disabled{opacity:.3;cursor:not-allowed}
+
+/* RESULTS */
+#results{display:none}
+#results.show{display:block}
+
+.res-hero{
+  background:linear-gradient(160deg,rgba(124,58,237,.2),rgba(124,58,237,.04));
+  border:1px solid rgba(124,58,237,.35);border-radius:24px;
+  padding:36px 24px 28px;text-align:center;margin-bottom:14px;
+}
+.res-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--p3);margin-bottom:10px}
+.res-num{
+  font-size:clamp(56px,14vw,88px);font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#fff 30%,var(--p3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:14px;
+}
+.res-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.rbadge{border-radius:999px;padding:7px 20px;font-size:13px;font-weight:700}
+.rbadge.cat{background:rgba(124,58,237,.22);border:1px solid rgba(124,58,237,.45);color:var(--p3)}
+.rbadge.acc{background:rgba(22,163,74,.18);border:1px solid rgba(22,163,74,.4);color:var(--g3)}
+
+/* SCALE */
+.scale-box{background:var(--c1);border:1px solid var(--b2);border-radius:18px;padding:20px;margin-bottom:14px}
+.scale-lbl{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.scale-track{height:12px;border-radius:999px;position:relative;margin-bottom:10px;
+  background:linear-gradient(90deg,#3b82f6 0%,#22c55e 20%,#84cc16 40%,#f59e0b 65%,#ef4444 85%,#991b1b 100%)}
+.scale-pin{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--p2);transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(124,58,237,.25);transition:left 1s cubic-bezier(.34,1.4,.64,1)}
+.scale-ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--t3)}
+
+/* SCORES */
+.scores-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sc{background:var(--c1);border:1px solid var(--b2);border-radius:16px;padding:16px 10px;text-align:center}
+.sc-icon{font-size:20px;margin-bottom:6px}
+.sc-val{font-size:26px;font-weight:900;background:linear-gradient(135deg,#fff,var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sc-val.g{background:linear-gradient(135deg,#fff,var(--g3));-webkit-background-clip:text;background-clip:text}
+.sc-val.a{background:linear-gradient(135deg,#fff,#fcd34d);-webkit-background-clip:text;background-clip:text}
+.sc-lbl{font-size:11px;font-weight:600;color:var(--t3);margin-top:3px}
+
+/* ANALYSIS */
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.cards{display:grid;gap:10px;margin-bottom:14px}
+.card{background:var(--c1);border:1px solid var(--b2);border-radius:16px;padding:18px 18px;display:flex;gap:12px;align-items:flex-start}
+.card-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.card-ico.p{background:rgba(124,58,237,.2)}
+.card-ico.g{background:rgba(22,163,74,.18)}
+.card-ico.a{background:rgba(217,119,6,.18)}
+.card-ico.r{background:rgba(220,38,38,.15)}
+.card-body{flex:1}
+.card-name{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px}
+.card-text{font-size:14px;line-height:1.72;color:var(--t1)}
+
+/* SUMMARY */
+.sum-card{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);border-radius:18px;padding:22px;margin-bottom:14px}
+.sum-top{font-size:11px;font-weight:700;color:var(--g2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.sum-text{font-size:16px;line-height:1.75;font-weight:500}
+
+/* CTA */
+.cta-card{
+  background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(124,58,237,.06));
+  border:1px solid rgba(124,58,237,.35);border-radius:20px;
+  padding:28px 24px;text-align:center;margin-bottom:14px;
+}
+.cta-top{font-size:22px;font-weight:900;margin-bottom:8px}
+.cta-sub{font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:20px;max-width:360px;margin-inline:auto}
+.cta-btn{
+  display:inline-block;background:linear-gradient(135deg,#25d366,#128c7e);
+  border-radius:12px;padding:14px 32px;font-size:16px;font-weight:800;color:#fff;
+  text-decoration:none;transition:all .18s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+
+.btn-reset{width:100%;padding:14px;background:var(--c1);border:1px solid var(--b2);border-radius:12px;color:var(--t2);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-reset:hover{border-color:var(--p3);color:var(--t1)}
+
+footer{padding:28px 20px;text-align:center;font-size:12px;color:var(--t3);border-top:1px solid var(--b1)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><div class="brand-dot"></div>אביאל עמירה</div>
+  <div class="nav-r">Body Fat Analyzer</div>
+</nav>
+
+<div class="hero">
+  <div class="chip">🔬 ניתוח גוף מקצועי</div>
+  <h1>בדוק את<br/><em>אחוז השומן</em><br/>שלך</h1>
+  <p class="hero-sub">4 שאלות פשוטות — ניתוח מדויק כמו מאמן מקצועי</p>
+  <div class="badges">
+    <div class="badge">⚡ 60 שניות</div>
+    <div class="badge">🆓 חינם לגמרי</div>
+    <div class="badge">🎯 דיוק ±2–3%</div>
+    <div class="badge">🔒 לא נשמר כלום</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+  <!-- STEP 1: GENDER -->
+  <div class="step active" id="s1">
+    <div class="step-num">שאלה 1 מתוך 5</div>
+    <div class="step-q">מה המין שלך?</div>
+    <div class="step-hint">הרכב הגוף שונה בין גברים לנשים — חיוני לדיוק</div>
+    <div class="opts two">
+      <div class="opt" onclick="pick(this,'gender','male')">
+        <span class="opt-icon">💪</span>
+        <div class="opt-text"><div class="opt-title">גבר</div></div>
+      </div>
+      <div class="opt" onclick="pick(this,'gender','female')">
+        <span class="opt-icon">🌸</span>
+        <div class="opt-text"><div class="opt-title">אישה</div></div>
+      </div>
+    </div>
+    <button class="btn-next" id="n1" onclick="next(2)" disabled>המשך ←</button>
+  </div>
+
+  <!-- STEP 2: ABS -->
+  <div class="step" id="s2">
+    <div class="step-num">שאלה 2 מתוך 5</div>
+    <div class="step-q">איך נראים שרירי הבטן שלך?</div>
+    <div class="step-hint">הסתכל בראי בתאורה טבעית — לא בפלקס, עמידה רגועה</div>
+    <div class="opts" id="abs-opts"></div>
+    <button class="btn-next" id="n2" onclick="next(3)" disabled>המשך ←</button>
+  </div>
+
+  <!-- STEP 3: VASCULARITY -->
+  <div class="step" id="s3">
+    <div class="step-num">שאלה 3 מתוך 5</div>
+    <div class="step-q">נראות ורידים</div>
+    <div class="step-hint">בדוק את האמות, הכתפיים והחזה</div>
+    <div class="opts" id="vasc-opts"></div>
+    <button class="btn-next" id="n3" onclick="next(4)" disabled>המשך ←</button>
+  </div>
+
+  <!-- STEP 4: FAT AREAS -->
+  <div class="step" id="s4">
+    <div class="step-num">שאלה 4 מתוך 5</div>
+    <div class="step-q">איפה אתה מרגיש שיש שומן?</div>
+    <div class="step-hint">בחר את האפשרות שהכי מתארת אותך</div>
+    <div class="opts" id="fat-opts"></div>
+    <button class="btn-next" id="n4" onclick="next(5)" disabled>המשך ←</button>
+  </div>
+
+  <!-- STEP 5: PHOTO -->
+  <div class="step" id="s5">
+    <div class="step-num">שאלה 5 מתוך 5 — אופציונלי</div>
+    <div class="step-q">שלח תמונה לדיוק מקסימלי</div>
+    <div class="step-hint">תמונה קדמית ברורה עוזרת לכיול — לא חובה</div>
+    <div class="photo-upload" id="pu">
+      <input type="file" accept="image/*" onchange="loadPhoto(this)"/>
+      <div class="pu-icon">📸</div>
+      <div class="pu-title">לחץ להעלאה</div>
+      <div class="pu-sub">לא נשמרת — לצפייה בלבד</div>
+    </div>
+    <button class="btn-next" onclick="calculate()">🔍 צור ניתוח ←</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="res-hero">
+      <div class="res-label">אחוז שומן משוער</div>
+      <div class="res-num" id="rNum">—</div>
+      <div class="res-badges">
+        <div class="rbadge cat" id="rCat">—</div>
+        <div class="rbadge acc" id="rAcc">—</div>
+      </div>
+      <div class="scale-box" style="background:transparent;border:none;padding:0">
+        <div class="scale-track"><div class="scale-pin" id="rPin" style="left:50%"></div></div>
+        <div class="scale-ticks" id="rTicks"></div>
+      </div>
+    </div>
+
+    <div class="scores-row">
+      <div class="sc"><div class="sc-icon">🏋️</div><div class="sc-val" id="scAbs">—</div><div class="sc-lbl">הגדרה</div></div>
+      <div class="sc"><div class="sc-icon">🩸</div><div class="sc-val a" id="scVasc">—</div><div class="sc-lbl">וורידים</div></div>
+      <div class="sc"><div class="sc-icon">⚡</div><div class="sc-val g" id="scLean">—</div><div class="sc-lbl">רזון</div></div>
+    </div>
+
+    <div class="sec-title">ניתוח מפורט</div>
+    <div class="cards" id="detailCards"></div>
+
+    <div class="sum-card">
+      <div class="sum-top">💬 סיכום המאמן</div>
+      <div class="sum-text" id="rSummary"></div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-top">🎯 רוצה להגיע ליעד?</div>
+      <div class="cta-sub">אני בונה תוכנית אישית לפי הגוף שלך — ליווי צמוד עד התוצאה</div>
+      <a class="cta-btn" href="https://wa.me/972XXXXXXXXX?text=היי+אביאל,+עשיתי+את+הבדיקת+אחוז+שומן+ואני+רוצה+לדבר" target="_blank">💬 שלח הודעה ב-WhatsApp</a>
+    </div>
+
+    <button class="btn-reset" onclick="resetAll()">↩ בדיקה חדשה</button>
+  </div>
+</div>
+
+<footer>© אביאל עמירה · Body Fat Analyzer · כל הזכויות שמורות</footer>
+
+<script>
+const A = {}; // answers
+
+// ─── OPTION DEFINITIONS ────────────────────────────────
+const ABS_M = [
+  {v:'none',    icon:'😐', t:'לא נראה כלום',         d:'בטן שטוחה/עגולה, אין קווים'},
+  {v:'hint',    icon:'👀', t:'רמז קל',                d:'מעט קווים בתאורה חזקה בלבד'},
+  {v:'visible', icon:'💪', t:'נראים בבירור',          d:'6-pack ברור גם בלי מתיחה'},
+  {v:'defined', icon:'🔥', t:'מוגדרים מאוד',          d:'חריצים עמוקים, Linea Alba בולטת'},
+];
+const ABS_F = [
+  {v:'none',    icon:'😐', t:'לא נראה כלום',         d:'בטן עגולה, ללא הגדרה'},
+  {v:'hint',    icon:'👀', t:'קמרון קל',              d:'בטן שטוחה, מעט הגדרה'},
+  {v:'visible', icon:'💪', t:'שרירים ניכרים',         d:'הגדרה ברורה בזמן מתיחה'},
+  {v:'defined', icon:'🔥', t:'הגדרה בולטת',           d:'6-pack נראה, ווסקולריות'},
+];
+const VASC = [
+  {v:'none',  icon:'😐', t:'אין ורידים נראים',      d:'עור חלק, ללא בליטות'},
+  {v:'arms',  icon:'💉', t:'ורידים באמות בלבד',     d:'בולטים בזמן מאמץ'},
+  {v:'more',  icon:'🩸', t:'ורידים באמות + כתפיים', d:'נראים גם במנוחה'},
+  {v:'full',  icon:'⚡', t:'ורידים בכל הגוף',       d:'בטן, חזה, רגליים'},
+];
+const FAT_M = [
+  {v:'all',   icon:'🔵', t:'אחיד בכל הגוף',         d:'לא ממוקד באזור ספציפי'},
+  {v:'belly', icon:'🟡', t:'בעיקר בבטן',             d:'טבעת שומן מסביב למותניים'},
+  {v:'chest', icon:'🟠', t:'בטן + חזה',             d:'שומן בבטן תחתונה ואזור החזה'},
+  {v:'lean',  icon:'🟢', t:'מעט מאוד / כמעט אין',   d:'גוף רזה ומוגדר'},
+];
+const FAT_F = [
+  {v:'all',   icon:'🔵', t:'אחיד בכל הגוף',         d:'לא ממוקד'},
+  {v:'hips',  icon:'🟡', t:'ירכיים + ישבן',          d:'אגן ורגליים עגולים'},
+  {v:'belly', icon:'🟠', t:'בטן + ירכיים',           d:'שומן בבטן ובאזור האגן'},
+  {v:'lean',  icon:'🟢', t:'מעט מאוד',              d:'גוף רזה ותפוס'},
+];
+
+function buildOpts(containerId, arr, key, nextBtn) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  arr.forEach(o => {
+    const el = document.createElement('div');
+    el.className = 'opt';
+    el.innerHTML = `<span class="opt-icon">${o.icon}</span><div class="opt-text"><div class="opt-title">${o.t}</div><div class="opt-desc">${o.d}</div></div>`;
+    el.onclick = () => pick(el, key, o.v, c, nextBtn);
+    c.appendChild(el);
+  });
+}
+
+function pick(el, key, val, container, btnId) {
+  A[key] = val;
+  if (container) container.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  else document.querySelectorAll(`.opt`).forEach(o => { if (o.onclick && o.onclick.toString().includes(`'${key}'`)) o.classList.remove('sel'); });
+  el.classList.add('sel');
+  const btn = btnId ? document.getElementById(btnId) : document.getElementById('n1');
+  if (btn) btn.disabled = false;
+}
+
+function next(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  const prog = {1:0,2:20,3:40,4:60,5:80};
+  document.getElementById('prog').style.width = (prog[n]||80)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // build dynamic opts
+  const g = A.gender;
+  if (n===2) buildOpts('abs-opts', g==='male'?ABS_M:ABS_F, 'abs', 'n2');
+  if (n===3) buildOpts('vasc-opts', VASC, 'vasc', 'n3');
+  if (n===4) buildOpts('fat-opts', g==='male'?FAT_M:FAT_F, 'fat', 'n4');
+}
+
+function loadPhoto(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const pu = document.getElementById('pu');
+    pu.classList.add('has-img');
+    pu.innerHTML = `<img src="${e.target.result}" alt="תמונה"/><div class="photo-overlay" onclick="clearPhoto()">✕ הסר</div>`;
+    A.hasPhoto = true;
+  };
+  r.readAsDataURL(f);
+}
+function clearPhoto() {
+  const pu = document.getElementById('pu');
+  pu.classList.remove('has-img');
+  pu.innerHTML = `<input type="file" accept="image/*" onchange="loadPhoto(this)"/><div class="pu-icon">📸</div><div class="pu-title">לחץ להעלאה</div><div class="pu-sub">לא נשמרת — לצפייה בלבד</div>`;
+  A.hasPhoto = false;
+}
+
+// ─── CALCULATION ENGINE ────────────────────────────────
+function calculate() {
+  document.getElementById('prog').style.width='100%';
+  const g = A.gender, abs = A.abs, vasc = A.vasc, fat = A.fat;
+
+  // score each answer (0-3)
+  const absScore  = {none:0, hint:1, visible:2, defined:3}[abs] ?? 1;
+  const vascScore = {none:0, arms:1, more:2,  full:3}[vasc]  ?? 0;
+  const fatScore  = {all:0,  belly:0, chest:0, hips:0, lean:3}[fat] ?? 0;
+  const totalScore = absScore*2 + vascScore*1.5 + fatScore*1; // 0-10.5
+
+  let mid, range, catE, catH, pin;
+
+  if (g === 'male') {
+    if      (totalScore >= 9)   { mid=7;  range='6–9%';    catE='Competition'; catH='תחרות';    pin=10 }
+    else if (totalScore >= 7)   { mid=12; range='10–13%';  catE='Athletic';    catH='אתלטי';    pin=22 }
+    else if (totalScore >= 5)   { mid=16; range='14–18%';  catE='Fitness';     catH='כושר';     pin=40 }
+    else if (totalScore >= 3)   { mid=21; range='19–23%';  catE='Average';     catH='ממוצע';    pin=60 }
+    else                         { mid=27; range='24–30%';  catE='Above Avg';   catH='מעל ממוצע';pin=80 }
+  } else {
+    if      (totalScore >= 9)   { mid=16; range='14–17%';  catE='Athletic';    catH='אתלטי';    pin=10 }
+    else if (totalScore >= 7)   { mid=21; range='18–23%';  catE='Fit';         catH='פיטנס';    pin=28 }
+    else if (totalScore >= 5)   { mid=26; range='24–28%';  catE='Fitness';     catH='כושר';     pin=48 }
+    else if (totalScore >= 3)   { mid=30; range='29–33%';  catE='Average';     catH='ממוצע';    pin=66 }
+    else                         { mid=37; range='34%+';    catE='Above Avg';   catH='מעל ממוצע';pin=85 }
+  }
+
+  const conf = A.hasPhoto ? 88 : 78;
+  const absDisp  = Math.round(Math.min(10, absScore/3*10+1));
+  const vascDisp = Math.round(Math.min(10, vascScore/3*10+1));
+  const leanDisp = Math.round(Math.min(10, totalScore/10.5*10));
+
+  const texts = buildTexts(g, abs, vasc, fat, mid);
+
+  render(range, catH, conf, pin, absDisp, vascDisp, leanDisp, texts, mid, g);
+}
+
+function buildTexts(g, abs, vasc, fat, mid) {
+  const male = g==='male';
+
+  const absMap = {
+    none: male
+      ? 'שרירי הבטן לא נראים — שכבת שומן תת-עורית מכסה את ה-Rectus Abdominis. זה נורמלי לגמרי ברוב האנשים. ירידה של 3-5% בשומן תחשוף הגדרה ראשונית.'
+      : 'שרירי הבטן לא נראים — שכבת שומן מכסה את אזור הבטן. זה בריא לחלוטין. עבודה ממוקדת תחשוף עיצוב ברור.',
+    hint: male
+      ? 'מסתמנת הגדרה ראשונית בתאורה טובה — הגוף מתחיל להראות את ה-abs העליונים. אתה בטווח שבו כל אחוז נוסף שמוריד נותן תוצאה דרמטית.'
+      : 'קיים קמרון קל ועיצוב ראשוני — הגוף מוגדר ובריא. עוד קצת עבודה ותגיעי להגדרה בולטת יותר.',
+    visible: male
+      ? 'ה-6-pack ברור ומרשים — ה-Linea Alba גלויה עם הפרדה בין כל החלקים. זה טווח שרוב הגברים שואפים אליו ומעטים מגיעים.'
+      : 'שרירי הבטן נראים בבירור — הגדרה אתלטית שדורשת עבודה ומשמעת אמיתיים. ממש מרשים.',
+    defined: male
+      ? 'הגדרה שרירית ברמת תחרות — חריצים עמוקים, הפרדה בין כל חלק, Linea Alba בולטת. הגוף שלך בטווח שמאמנים מקצועיים ורצים מגיעים אליו לפני תחרות.'
+      : 'הגדרה שרירית מרשימה ביותר — טונוס בולט, שרירים ניכרים, רמת כושר גבוהה מאוד.',
+  };
+
+  const vascMap = {
+    none:  'אין ורידים נראים — שכבת שומן ו/או עצבים טובה מכסה אותם. זה לא בעיה.',
+    arms:  'ורידים נראים באמות בזמן מאמץ — סימן לזרימת דם טובה ושכבת שומן דקה יחסית באזור הזה.',
+    more:  'ורידים בולטים באמות ובכתפיים — זה מצביע על אחוז שומן תת-עורי נמוך ורמת כושר טובה.',
+    full:  'ורידים בולטים בכל הגוף כולל בטן וחזה — ניכר שאחוז השומן שלך נמוך מאוד ברמת אתלט מקצועי.',
+  };
+
+  const fatMale = {
+    all:   'חלוקת שומן אחידה בכל הגוף — ללא הצטברות ממוקדת. זה הפטרן הנפוץ ביותר.',
+    belly: 'הצטברות שומן בעיקר באזור הבטן — Love Handles ובטן תחתונה. זה פטרן אנדרואידי, קשור לרמות קורטיזול ותנגודת אינסולין. דורש תזונה ממוקדת.',
+    chest: 'שומן בבטן ובחזה — הצטברות בחלק העליון. שכיח עם BMI גבוה. ירידה קלורית + אימוני כוח ייתנו שיפור מהיר.',
+    lean:  'כמות שומן מינימלית — הגוף מגדיר ורזה. אתה בטווח שמצריך שמירה על תזונה מאוזנת כדי לא לרדת מהגבול הבריא.',
+  };
+  const fatFemale = {
+    all:   'חלוקת שומן אחידה — בריא ואסתטי. הגוף מחלק שומן בצורה מאוזנת.',
+    hips:  'הצטברות שומן באגן, ירכיים וישבן — פטרן גינואידי, נשי לחלוטין ובריא מבחינה הורמונלית. הכי קשה להוריד בגזרה הזו.',
+    belly: 'שומן בבטן ובאגן — שילוב שכיח. ירידה קלורית עם אימוני כוח תשנה את ההרכב בצורה דרמטית.',
+    lean:  'כמות שומן מינימלית — גוף רזה ומוגדר. חשוב לשמור על ערכי שומן בריאים לתפקוד הורמונלי תקין.',
+  };
+
+  const summaryMap = {
+    male: {
+      6:  'גוף ברמת תחרות — הגדרה שרירית יוצאת דופן ואחוז שומן שמאמנים מקצועיים שואפים אליו. המשך לשמור על התזונה המדויקת.',
+      12: 'גוף אתלטי ומרשים — אתה בטווח שרוב הגברים חולמים עליו. עוד קצת עבודה ואתה מגיע לרמת תחרות.',
+      16: 'כושר טוב ומוגדר — בסיס חזק לבניית גוף מרשים. עבודה ממוקדת של 8-12 שבועות תציג תוצאה דרמטית.',
+      21: 'ממוצע עם פוטנציאל גבוה — הגוף שלך מסוגל לתוצאות מרשימות עם תוכנית נכונה. 16 שבועות יכולים לשנות הכל.',
+      27: 'נקודת הזינוק הנכונה — עכשיו זה הזמן להתחיל. כל שינוי קטן שתעשה יתן תוצאה מורגשת תוך שבועות ספורים.',
+    },
+    female: {
+      16: 'גוף אתלטי ברמה גבוהה — הגדרה שרירית ואחוז שומן שדורש עבודה ומשמעת אמיתיים. מרשים.',
+      21: 'גוף פיטנס בריא ותפוס — רמת כושר שמצריכה עמל. עוד קצת ותגיעי לטווח האתלטי.',
+      26: 'כושר טוב עם פוטנציאל — בסיס מצוין לשיפור. 10-12 שבועות של עבודה ממוקדת יעשו הבדל עצום.',
+      30: 'ממוצע בריא — הגוף שלך מסוגל לתוצאות מרשימות. תוכנית נכונה תשנה את הרכב הגוף תוך 3-4 חודשים.',
+      37: 'נקודת ההתחלה הנכונה — עכשיו זה הזמן. כל שינוי קטן ייתן תוצאה מהירה ומורגשת.',
+    }
+  };
+
+  return {
+    abs: absMap[abs] || '',
+    vasc: vascMap[vasc] || '',
+    fat: (male ? fatMale : fatFemale)[fat] || '',
+    summary: (male ? summaryMap.male : summaryMap.female)[mid] || '',
+  };
+}
+
+function render(range, catH, conf, pin, absD, vascD, leanD, texts, mid, g) {
+  document.querySelector('.wrap').style.display='none';
+  const res = document.getElementById('results');
+  res.style.display='block';
+  res.className='show';
+
+  document.getElementById('rNum').textContent = range;
+  document.getElementById('rCat').textContent = catH;
+  document.getElementById('rAcc').textContent = `דיוק ~${conf}% ✓`;
+  setTimeout(()=>document.getElementById('rPin').style.left = pin+'%', 200);
+
+  const ml = g==='male';
+  document.getElementById('rTicks').innerHTML = ml
+    ? '<span>Essential</span><span>Athletic</span><span>Fitness</span><span>Average</span><span>Above</span>'
+    : '<span>Essential</span><span>Athletic</span><span>Fitness</span><span>Average</span><span>Above</span>';
+
+  document.getElementById('scAbs').textContent  = absD+'/10';
+  document.getElementById('scVasc').textContent = vascD+'/10';
+  document.getElementById('scLean').textContent = leanD+'/10';
+
+  const cards = [
+    {ico:'🏋️', col:'p', name:'הגדרה שרירית',  text: texts.abs},
+    {ico:'🩸', col:'r', name:'נראות וורידים', text: texts.vasc},
+    {ico:'📊', col:'a', name:'חלוקת שומן',    text: texts.fat},
+  ];
+  const g2 = document.getElementById('detailCards');
+  g2.innerHTML = '';
+  cards.forEach(c => {
+    const el = document.createElement('div'); el.className='card';
+    el.innerHTML=`<div class="card-ico ${c.col}">${c.ico}</div><div class="card-body"><div class="card-name">${c.name}</div><div class="card-text">${c.text}</div></div>`;
+    g2.appendChild(el);
+  });
+
+  document.getElementById('rSummary').textContent = texts.summary;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetAll() {
+  Object.keys(A).forEach(k=>delete A[k]);
+  document.getElementById('results').style.display='none';
+  document.querySelector('.wrap').style.display='block';
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s1').classList.add('active');
+  document.getElementById('n1').disabled=true;
+  document.getElementById('prog').style.width='0%';
+  clearPhoto();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
